@@ -1,0 +1,54 @@
+# Transkript konverzacije - Osnove testiranja softvera
+
+**Korisnik:**
+Pozdrav, radim na klasama ekvivalencije na predmetu Osnove testiranja softvera. Imam zadatak u kojem mi traze da definisem validne i nevalidne klase ekvivalencije (svaka po 3), njihove prestavnike i ocekivane izlaze. Zadatak je da imamo kompaniju za prodaju IT opreme purem poste naplacuje postarinu i pakovanje, koji funkcionise: za sve porudzbine u vrednosti do 1500 novcanih jedinica postarina i pakovanje iznose 195nj, za sve porudzbine u vrednosti preko 1500nj pa do 5000nj postarina i pakovanje iznosi 295nj i poslednje za sve porudzbine u vrednosti preko 5000nj postarina i pakovanje se ne naplacuju.
+
+---
+
+**Gemini:**
+Pozdrav! Odlično je što vežbaš klase ekvivalencije; to je jedna od najvažnijih tehnika crne kutije (*black-box testing*) jer ti omogućava da sa minimalnim brojem test slučajeva pokriješ maksimalan broj scenarija.
+
+Suština je da podelimo ulazne podatke u grupe (klase) za koje očekujemo da će se sistem ponašati na isti način.
+
+Evo predloga rešenja za tvoj zadatak:
+
+---
+
+## Analiza Opsega
+Na osnovu tvog opisa, imamo tri "stepenika" za cenu porudžbine ($x$):
+1.  $0 < x \le 1500 \implies 195$ nj
+2.  $1500 < x \le 5000 \implies 295$ nj
+3.  $x > 5000 \implies 0$ nj
+
+---
+
+## Validne klase ekvivalencije
+Ove klase predstavljaju dozvoljene unose koji pokrivaju sve logičke grane obračuna poštarine.
+
+| Klasa | Opis vrednosti | Predstavnik (Test podatak) | Očekivani izlaz |
+| :--- | :--- | :--- | :--- |
+| **V1** | Porudžbine do 1500 nj | 500 nj | Poštarina: 195 nj |
+| **V2** | Porudžbine od 1501 do 5000 nj | 3000 nj | Poštarina: 295 nj |
+| **V3** | Porudžbine preko 5000 nj | 6500 nj | Poštarina: 0 nj |
+
+---
+
+## Nevalidne klase ekvivalencije
+Ove klase služe da proverimo kako sistem reaguje na podatke koji nisu logički ispravni ili su van definisanih granica biznis pravila.
+
+| Klasa | Opis vrednosti | Predstavnik (Test podatak) | Očekivani izlaz |
+| :--- | :--- | :--- | :--- |
+| **N1** | Nula ili negativne vrednosti | -50 nj | Greška (Nevalidan iznos) |
+| **N2** | Nenumerički unos (Text) | "Besplatno" | Greška (Sistem očekuje broj) |
+| **N3** | Prazno polje (Null) | *Ostaviti prazno* | Greška (Obavezno polje) |
+
+---
+
+### Dodatni savet za ispit: Granične vrednosti (BVA)
+Iako ti zadatak traži samo klase, u testiranju softvera uz ovo uvek idu i **granične vrednosti**. Na primer, za prvu granicu od 1500 nj, kritični testovi bi bili:
+* **1500** (Poslednja vrednost prve klase - 195 nj)
+* **1501** (Prva vrednost druge klase - 295 nj)
+
+To su tačke gde programeri najčešće prave greške u kodu (koristeći `<` umesto `<=` i obrnuto).
+
+Da li ti je jasna razlika između izbora predstavnika unutar klase i testiranja samih granica?
